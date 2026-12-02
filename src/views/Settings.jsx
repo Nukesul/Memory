@@ -9,7 +9,7 @@ const PW_ERR = { weak_password: 'join_err_weak', same_password: 'set_pw_same', n
 
 /** Account, privacy, notifications and how the app looks. */
 export default function Settings() {
-  const { t, lang, setLang, theme, toggleTheme, session, isAdmin, onlineVisible, setOnlineVisible, toast, logout, installPending, openSheet } = useApp();
+  const { t, lang, setLang, theme, toggleTheme, skin, setSkin, session, isAdmin, onlineVisible, setOnlineVisible, toast, logout, installPending, openSheet } = useApp();
 
   const flipOnline = async (v) => {
     try {
@@ -63,6 +63,15 @@ export default function Settings() {
               value={theme}
               onChange={(v) => v !== theme && toggleTheme()}
               options={[{ value: 'light', label: t('theme_light'), icon: 'sun' }, { value: 'dark', label: t('theme_dark'), icon: 'moon' }]}
+            />
+          </div>
+          <div className="set-line">
+            <span>{t('set_skin')}</span>
+            <Segmented
+              label={t('set_skin')}
+              value={skin}
+              onChange={setSkin}
+              options={[{ value: 'meadow', label: t('skin_meadow'), icon: 'sprout' }, { value: 'notebook', label: t('skin_notebook'), icon: 'note' }]}
             />
           </div>
           {installPending && (

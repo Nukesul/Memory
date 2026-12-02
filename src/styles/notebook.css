@@ -1,0 +1,186 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Skin "Notebook": graph paper, thick ink outlines, hard sticker shadows,
+   bright sun/sakura/sky colours. The look of the first Memoris, on today's features.
+   Switched with html[data-skin='notebook']; works with light and dark.
+   ═══════════════════════════════════════════════════════════════════ */
+html[data-skin='notebook'] {
+  --nb-ink: #1c1a3a;
+  --bg: #e9f5ff;
+  --grid: rgb(80 140 220 / 0.14);
+  --surface: #ffffff;
+  --surface-2: #eef4fc;
+  --surface-3: #dbe7f8;
+  --line: #cdd7ee;
+  --line-strong: #1c1a3a;
+  --text: #1c1a3a;
+  --ink: #1c1a3a;
+  --muted: #55557a;
+  --accent: #2358d6;
+  --accent-hover: #1a46b0;
+  --accent-ink: #ffffff;
+  --accent-soft: #dbe7ff;
+  --focus: #1a5fd0;
+  --heart: #ff4f6d;
+  --sun: #ffd23f;
+  --sakura: #ff9ec4;
+  --peach: #ffc7b8;
+  --butter: #ffe27a;
+  --pink: #ffc2dc;
+  --sky-soft: #bfe6ff;
+  --lilac: #d6cbff;
+  --mint-soft: #b8f0d9;
+  --pop: 3px 3px 0 var(--nb-ink);
+  --pop-s: 2px 2px 0 var(--nb-ink);
+  --e1: none;
+  --e2: 5px 5px 0 var(--nb-ink);
+  --font: 'Nunito Variable', 'Hiragino Maru Gothic ProN', system-ui, 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', sans-serif;
+  --display: 'Unbounded Variable', 'Nunito Variable', system-ui, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+  --brand: var(--display);
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+}
+html[data-skin='notebook'][data-theme='dark'] {
+  --nb-ink: #07061a;
+  --bg: #15122e;
+  --grid: rgb(140 130 255 / 0.08);
+  --surface: #24204f;
+  --surface-2: #2d2960;
+  --surface-3: #3a3575;
+  --line: #3d387a;
+  --line-strong: #5a53b8;
+  --text: #f3f1ff;
+  --ink: #f3f1ff;
+  --muted: #b3afdc;
+  --accent: #9cc4ff;
+  --accent-hover: #bcd6ff;
+  --accent-ink: #07061a;
+  --accent-soft: #332f6e;
+  --focus: #9cc4ff;
+  --heart: #ff7a92;
+  --peach: #5a3f55;
+  --butter: #5a4d2a;
+  --pink: #5a3050;
+  --sky-soft: #274a78;
+  --lilac: #43397a;
+  --mint-soft: #1f5a52;
+  --pop: 3px 3px 0 var(--nb-ink);
+  --pop-s: 2px 2px 0 var(--nb-ink);
+  --e2: 5px 5px 0 var(--nb-ink);
+}
+
+/* paper */
+html[data-skin='notebook'] body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+html[data-skin='notebook'] .app-top { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 3px solid var(--nb-ink); }
+html[data-skin='notebook'] .app-nav { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; border-top: 3px solid var(--nb-ink); }
+html[data-skin='notebook'] .app-side { background: var(--surface); border-right: 3px solid var(--nb-ink); }
+html[data-skin='notebook'] .demo-banner { background: var(--sun); color: #2a2400; border-bottom: 3px solid var(--nb-ink); }
+
+/* no leaves in this skin */
+html[data-skin='notebook'] .wordmark-text::after, html[data-skin='notebook'] .greet::after, html[data-skin='notebook'] .feed-end::before,
+html[data-skin='notebook'] .app-nav::before, html[data-skin='notebook'] .mem-hero::after { display: none; }
+
+/* headings */
+html[data-skin='notebook'] .page-title, html[data-skin='notebook'] .prof-name, html[data-skin='notebook'] .mem-title,
+html[data-skin='notebook'] .wordmark-text { font-family: var(--display); letter-spacing: -0.02em; }
+html[data-skin='notebook'] .prof-name { font-size: 1.35rem; }
+html[data-skin='notebook'] .greet { color: var(--text); }
+
+/* brand sticker */
+html[data-skin='notebook'] .brand-mark { background: var(--sun); color: var(--nb-ink); border: 3px solid var(--nb-ink); border-radius: 50%; box-shadow: var(--pop-s); transform: none; }
+html[data-skin='notebook'] .brand-mark.big { border-radius: 50%; }
+
+/* buttons */
+html[data-skin='notebook'] .btn, html[data-skin='notebook'] .btn-sun {
+  background: var(--sun); color: #1c1a3a; border: 2px solid var(--nb-ink); box-shadow: var(--pop-s); font-weight: 800; border-radius: 999px;
+}
+html[data-skin='notebook'] .btn:hover:not(:disabled), html[data-skin='notebook'] .btn-sun:hover:not(:disabled) { background: #ffdc66; }
+html[data-skin='notebook'] .btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--nb-ink); }
+html[data-skin='notebook'] .btn-ghost, html[data-skin='notebook'] .btn-white, html[data-skin='notebook'] .btn-chalk {
+  background: var(--surface); color: var(--text); border: 2px solid var(--nb-ink); box-shadow: var(--pop-s);
+}
+html[data-skin='notebook'] .btn-ghost:hover:not(:disabled), html[data-skin='notebook'] .btn-white:hover:not(:disabled) { background: var(--surface-2); border: 2px solid var(--nb-ink); }
+html[data-skin='notebook'] .btn-danger { background: var(--danger); color: #fff; border: 2px solid var(--nb-ink); box-shadow: var(--pop-s); }
+html[data-skin='notebook'] .btn:disabled { box-shadow: none; }
+
+/* chips, tabs, segmented */
+html[data-skin='notebook'] .chip, html[data-skin='notebook'] .segmented { border: 2px solid var(--nb-ink); background: var(--surface); }
+html[data-skin='notebook'] .chip.on { background: var(--nb-ink); border-color: var(--nb-ink); color: var(--surface); }
+html[data-skin='notebook'][data-theme='dark'] .chip.on { background: var(--sun); color: #1c1a3a; }
+html[data-skin='notebook'] .segmented button.on, html[data-skin='notebook'] .tabs a.on, html[data-skin='notebook'] .tabs button.on, html[data-skin='notebook'] .tabs [aria-selected='true'] {
+  background: var(--sun); color: #1c1a3a; box-shadow: none;
+}
+html[data-skin='notebook'] .tabs, html[data-skin='notebook'] .tabs.wide { border: 2px solid var(--nb-ink); background: var(--surface); }
+html[data-skin='notebook'] .view-switch { border: 2px solid var(--nb-ink); background: var(--surface); }
+html[data-skin='notebook'] .view-switch button.on { background: var(--sun); color: #1c1a3a; box-shadow: none; }
+html[data-skin='notebook'] .view-switch button:not(.on) { color: var(--muted); }
+
+/* cards */
+html[data-skin='notebook'] .post-card, html[data-skin='notebook'] .panel, html[data-skin='notebook'] .admin-card,
+html[data-skin='notebook'] .set-card, html[data-skin='notebook'] .checklist, html[data-skin='notebook'] .foryou,
+html[data-skin='notebook'] .prof-stats, html[data-skin='notebook'] .feed-compose, html[data-skin='notebook'] .numbers .stat {
+  border: 2px solid var(--nb-ink); box-shadow: var(--pop); background: var(--surface);
+}
+html[data-skin='notebook'] .announce-card, html[data-skin='notebook'] [data-theme='dark'] .announce-card { background: var(--sun); color: #1c1a3a; border: 2px solid var(--nb-ink); box-shadow: var(--pop); }
+html[data-skin='notebook'] .hint, html[data-skin='notebook'] .banner { background: var(--butter); border: 2px solid var(--nb-ink); color: var(--text); }
+html[data-skin='notebook'] .numbers .stat:nth-child(4n+1) { background: var(--mint-soft); }
+html[data-skin='notebook'] .numbers .stat:nth-child(4n+2) { background: var(--pink); }
+html[data-skin='notebook'] .numbers .stat:nth-child(4n+3) { background: var(--sky-soft); }
+html[data-skin='notebook'] .numbers .stat:nth-child(4n+4) { background: var(--butter); }
+html[data-skin='notebook'] .row-ico { border: 2px solid var(--nb-ink); }
+html[data-skin='notebook'] .row-link:nth-child(3n+2) .row-ico { background: var(--pink); color: #1c1a3a; }
+html[data-skin='notebook'] .row-link:nth-child(3n) .row-ico { background: var(--sky-soft); color: #1c1a3a; }
+html[data-skin='notebook'] .row-ico { background: var(--mint-soft); color: #1c1a3a; }
+html[data-skin='notebook'] .nametag { background: var(--sun); color: #1c1a3a; border: 2px solid var(--nb-ink); }
+
+/* the wall: photos are stickers with an outline, notes get yellow tape */
+html[data-skin='notebook'] .pin-media, html[data-skin='notebook'] .pin-note { border: 2px solid var(--nb-ink); box-shadow: var(--pop-s); }
+html[data-skin='notebook'] .pin-note { background: hsl(var(--hue) 90% 86%); color: #1c1a3a; font-weight: 700; }
+html[data-skin='notebook'][data-theme='dark'] .pin-note { background: hsl(var(--hue) 35% 26%); color: #f3f1ff; }
+html[data-skin='notebook'] .pin-link:has(.pin-note)::before { background: var(--sun); box-shadow: none; opacity: 0.85; border: 0; }
+html[data-skin='notebook'] .pin-who .avatar.mini.round { border-color: var(--nb-ink); }
+
+/* classmates */
+html[data-skin='notebook'] .cm-ring, html[data-skin='notebook'] .cm-ring.filled { background: var(--nb-ink); }
+html[data-skin='notebook'] .cm-ring.filled { background: var(--sakura); box-shadow: var(--pop-s); }
+html[data-skin='notebook'] .cm-ring.self { background: var(--sun); box-shadow: var(--pop-s); }
+html[data-skin='notebook'] .cm-ring .avatar { border-color: var(--surface); }
+html[data-skin='notebook'] .cm-name { font-weight: 800; }
+
+/* nav */
+html[data-skin='notebook'] .app-nav .nav-item[aria-current='page'] .nav-ico:not(.nav-create .nav-ico) { background: var(--sun); border: 2px solid var(--nb-ink); box-shadow: var(--pop-s); color: #1c1a3a; }
+html[data-skin='notebook'] .app-nav .nav-item[aria-current='page'] .nav-ico:has(.nav-avatar):not(.nav-create .nav-ico) { background: none; border: 0; box-shadow: none; }
+html[data-skin='notebook'] .nav-item[aria-current='page'] { color: var(--text); }
+html[data-skin='notebook'] .nav-create .nav-ico { background: var(--sakura); color: #1c1a3a; border: 2px solid var(--nb-ink); box-shadow: var(--pop-s); }
+html[data-skin='notebook'] .app-side .nav-create .nav-ico { background: var(--sakura); border-radius: 10px; }
+html[data-skin='notebook'] .app-side .nav-item[aria-current='page'] { background: var(--sun); color: #1c1a3a; border: 2px solid var(--nb-ink); box-shadow: var(--pop-s); }
+html[data-skin='notebook'] .nav-item[aria-current='page'] .nav-avatar { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--nb-ink); }
+
+/* inputs */
+html[data-skin='notebook'] .page input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']),
+html[data-skin='notebook'] .page select, html[data-skin='notebook'] .page textarea, html[data-skin='notebook'] .search-box,
+html[data-skin='notebook'] .auth input, html[data-skin='notebook'] .sheet input, html[data-skin='notebook'] .sheet textarea {
+  border: 2px solid var(--nb-ink); background: var(--surface);
+}
+html[data-skin='notebook'] .search-box { border-radius: 999px; }
+
+/* sheets, toasts, avatar ring */
+html[data-skin='notebook'] .sheet-panel, html[data-skin='notebook'] .sheet[role='dialog'] { border: 3px solid var(--nb-ink); border-bottom: 0; box-shadow: none; }
+html[data-skin='notebook'] .toast { background: var(--nb-ink); color: #fff; border: 2px solid var(--nb-ink); box-shadow: var(--pop-s); }
+html[data-skin='notebook'][data-theme='dark'] .toast { background: var(--sun); color: #1c1a3a; }
+html[data-skin='notebook'] .prof-avatar { background: var(--sakura); outline: 3px solid var(--nb-ink); outline-offset: 0; box-shadow: var(--pop-s); }
+html[data-skin='notebook'] .empty-ico { background: var(--sun); color: #1c1a3a; border: 3px solid var(--nb-ink); box-shadow: var(--pop-s); }
+
+/* Memories hero: a sun-yellow sticker */
+html[data-skin='notebook'] .mem-hero { background: var(--sun); color: #1c1a3a; border: 3px solid var(--nb-ink); box-shadow: 5px 5px 0 var(--nb-ink); }
+html[data-skin='notebook'][data-theme='dark'] .mem-hero { background: #5a3fd6; color: #fff; }
+html[data-skin='notebook'] .mem-count { background: var(--surface); border: 2px solid var(--nb-ink); color: var(--text); }
+
+/* messenger: outlined bubbles */
+html[data-skin='notebook'] .messenger { --bubble-in: var(--surface); --bubble-out: var(--sun); --bubble-out-ink: #1c1a3a; }
+html[data-skin='notebook'] .messenger .bubble { border: 2px solid var(--nb-ink); }
+html[data-skin='notebook'] .send { background: var(--sun); color: #1c1a3a; border: 2px solid var(--nb-ink); }

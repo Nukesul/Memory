@@ -107,6 +107,7 @@ const P = {
     </>
   ),
   note: <path d="M5 4h14v11l-5 5H5zM14 20v-5h5" />,
+  sprout: <path d="M12 21V11M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3 2-5 6-5 0 3-2 5-6 5z" />,
   bell: (
     <>
       <path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z" />

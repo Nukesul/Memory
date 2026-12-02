@@ -37,12 +37,28 @@ export function AppProvider({ children }) {
 
   // ── theme ──
   const [theme, setThemeState] = useState(() => document.documentElement.dataset.theme || 'light');
+  const [skin, setSkinState] = useState(() => (document.documentElement.dataset.skin === 'notebook' ? 'notebook' : 'meadow'));
+  const paintMeta = (th, sk) => {
+    const c = sk === 'notebook' ? (th === 'dark' ? '#15122e' : '#e9f5ff') : th === 'dark' ? '#121a12' : '#f2f6e9';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c);
+  };
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     ls.set('memoris:theme', next);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#121a12' : '#f2f6e9');
+    paintMeta(next, skin);
     setThemeState(next);
+  };
+  const setSkin = (next) => {
+    if (next === 'notebook') document.documentElement.dataset.skin = 'notebook';
+    else delete document.documentElement.dataset.skin;
+    try {
+      localStorage.setItem('memoris:skin', next);
+    } catch {
+      /* ignore */
+    }
+    paintMeta(theme, next);
+    setSkinState(next);
   };
   useEffect(() => {
     try {
@@ -320,7 +336,7 @@ export function AppProvider({ children }) {
 
   const value = {
     vote, unreadTotal, refreshPresence,
-    lang, setLang, t, country, theme, toggleTheme,
+    lang, setLang, t, country, theme, toggleTheme, skin, setSkin,
     state, people, person, refresh, meId, me, logout, session, isAdmin, onlineVisible, setOnlineVisible,
     toasts, toast, box, openPhotos, closePhotos,
     saveProfile, uploadPhoto: api.uploadPhoto, removePhoto: api.removePhoto, addNote, deleteNote,
